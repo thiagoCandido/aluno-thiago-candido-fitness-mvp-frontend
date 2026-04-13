@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-glow glow-1"></div>
+  <div class="background-glow glow-2"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">FT</div>
+        <div>
+          <p class="brand-label">Fitness MVP</p>
+          <h1>FitTrack</h1>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <p class="card-label">Painel</p>
+        <h2 id="totalTreinos">0</h2>
+        <span>treinos cadastrados</span>
+      </div>
+
+      <div class="sidebar-card">
+        <p class="card-label">Status</p>
+        <div class="mini-stats">
+          <div>
+            <strong id="totalPendentes">0</strong>
+            <span>Pendentes</span>
+          </div>
+          <div>
+            <strong id="totalConcluidos">0</strong>
+            <span>Concluídos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-tip">
+        <p class="tip-title">Objetivo do MVP</p>
+        <p>
+          Organizar treinos, acompanhar evolução e interagir com uma API REST em uma SPA.
+        </p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="topbar-badge">Single Page Application</p>
+          <h2>Controle de treinos</h2>
+          <p class="topbar-text">
+            Cadastre, visualize, busque, edite, conclua e exclua treinos em uma interface moderna.
+          </p>
+        </div>
+      </header>
+
+      <section class="content-grid">
+        <section class="panel form-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Cadastro e edição</p>
+              <h3 id="formTitle">Novo treino</h3>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="nome">Nome do treino</label>
+              <input id="nome" placeholder="Ex: Supino inclinado" />
+            </div>
+
+            <div class="field">
+              <label for="categoria">Categoria</label>
+              <select id="categoria">
+                <option value="">Selecione</option>
+                <option value="Peito">Peito</option>
+                <option value="Costas">Costas</option>
+                <option value="Pernas">Pernas</option>
+                <option value="Ombros">Ombros</option>
+                <option value="Braços">Braços</option>
+                <option value="Cardio">Cardio</option>
+                <option value="Core">Core</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="duracao">Duração (min)</label>
+              <input id="duracao" type="number" placeholder="Ex: 45" />
+            </div>
+
+            <div class="field">
+              <label for="nivel">Nível</label>
+              <select id="nivel">
+                <option value="Iniciante">Iniciante</option>
+                <option value="Intermediário">Intermediário</option>
+                <option value="Avançado">Avançado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="saveButton" class="primary-btn" onclick="salvarTreino()">Adicionar treino</button>
+            <button id="cancelEditButton" class="ghost-btn hidden" onclick="cancelarEdicao()">Cancelar edição</button>
+          </div>
+
+          <p id="mensagem" class="mensagem"></p>
+        </section>
+
+        <section class="panel list-panel">
+          <div class="panel-header list-header">
+            <div>
+              <p class="panel-kicker">Lista</p>
+              <h3>Treinos cadastrados</h3>
+            </div>
+
+            <div class="toolbar">
+              <select id="filtroStatus" onchange="renderizarTreinos()">
+                <option value="Todos">Todos</option>
+                <option value="pendente">Pendentes</option>
+                <option value="Concluído">Concluídos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="search-box">
+            <input id="buscarId" type="number" placeholder="Buscar treino por ID" />
+            <button class="ghost-btn" onclick="buscarPorId()">Buscar</button>
+            <button class="ghost-btn" onclick="limparBusca()">Limpar busca</button>
+          </div>
+
+          <div id="lista" class="cards"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
